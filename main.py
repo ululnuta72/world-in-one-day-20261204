@@ -40,6 +40,9 @@ def main() -> int:
     if size is None:
         print("entry.png is not a PNG", file=sys.stderr)
         return 1
+    if not data.endswith(b"IEND\xaeB`\x82"):
+        print("entry.png is not a whole PNG: its IEND chunk is missing", file=sys.stderr)
+        return 1
     width, height = size
     if len(data) > MAX_BYTES or width > MAX_SIDE or height > MAX_SIDE:
         print(
